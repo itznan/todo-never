@@ -2,6 +2,10 @@
 
 A public collection of software, hardware, and random project ideas I think are cool, **will probably never build**, and **have not researched**.
 
+## Ideas
+<!-- IDEAS:START -->
+<!-- IDEAS:END -->
+
 ### Disclaimers
 - **Zero prior-art checks:** Some of these might already exist, be patented, or violate the laws of physics. I didn't check.
 - **AI-assisted writeups:** Raw thoughts are mine; the structure and writeups are expanded/formatted using AI.
