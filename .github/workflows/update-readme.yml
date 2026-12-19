@@ -1,0 +1,57 @@
+name: Update README
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ideas/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild ideas list in README.md
+        run: |
+          python3 - << 'EOF'
+          import glob, os, re
+
+          files = sorted(glob.glob("ideas/*.md"), reverse=True)
+          lines = []
+
+          for path in files:
+              with open(path, "r", encoding="utf-8") as f:
+                  content = f.read()
+              title_match = re.search(r"^#\s+(.+)$", content, re.MULTILINE)
+              date_match = re.search(r"^\-\s+\*\*Date:\*\*\s+(.+)$", content, re.MULTILINE)
+              title = title_match.group(1).strip() if title_match else os.path.basename(path)
+              date = date_match.group(1).strip() if date_match else ""
+              prefix = f"`{date}` — " if date else ""
+              lines.append(f"- {prefix}[{title}]({path})")
+
+          block = "\n".join(lines) if lines else "_No ideas yet._"
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+
+          updated = re.sub(
+              r"<!-- IDEAS:START -->.*?<!-- IDEAS:END -->",
+              f"<!-- IDEAS:START -->\n{block}\n<!-- IDEAS:END -->",
+              readme,
+              flags=re.DOTALL,
+          )
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(updated)
+          EOF
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet README.md || (git add README.md && git commit -m "docs: auto-update README ideas list" && git push)
