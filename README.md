@@ -4,6 +4,7 @@ A public collection of software, hardware, and random project ideas I think are 
 
 ## Ideas
 <!-- IDEAS:START -->
+- `2026-12-19` — [Custom FPGA-Embedded RAM + AI-Trained Humanized Mouse Input](ideas/2026-12-19-custom-fpga-ram-ai-mouse.md)
 <!-- IDEAS:END -->
 
 ### Disclaimers
